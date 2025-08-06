@@ -1,7 +1,7 @@
-import { Activity } from "../types";
+import type { Activity } from "../types";
 import { categories } from "../data/category";
-import { Dispatch } from "react";
-import { ActivityActions } from "../reducers/activity-reducer";
+import type { Dispatch } from "react";
+import type { ActivityActions } from "../reducers/activity-reducer";
 
 type ActivityListProps = {
   activities: Activity[];
@@ -16,7 +16,7 @@ export const ActivityList = ({ activities, dispatch }: ActivityListProps) => {
     dispatch({ type: "set-activeId", payload: { id } });
   };
 
-  const isEmptyActivities = activities.length === 0;return (
+   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-semibold tracking-tight mb-2 text-slate-900">
