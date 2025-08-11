@@ -1,14 +1,13 @@
 import type { Activity } from "../types";
 import { categories } from "../data/category";
-import type { Dispatch } from "react";
-import type { ActivityActions } from "../reducers/activity-reducer";
+import { useActivity } from "../hooks/useActivity";
 
-type ActivityListProps = {
-  activities: Activity[];
-  dispatch: Dispatch<ActivityActions>;
-};
 
-export const ActivityList = ({ activities, dispatch }: ActivityListProps) => {
+export const ActivityList = () => {
+  const {state, dispatch} = useActivity()
+
+  const {activities} = state
+
   const categoryName = (category: Activity["category"]) =>
     categories.map((cat) => (cat.id === category ? cat.name : ""));
 

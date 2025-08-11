@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import type { Activity } from "../types";
 import { CaloriesDisplay } from "./CaloriesDisplay";
+import { useActivity } from "../hooks/useActivity";
 
-type CaloryTrackerProps = {
-  activities: Activity[];
-};
+export function CaloryTracker() {
+  const {state} = useActivity()
+  const {activities} = state
 
-export function CaloryTracker({ activities }: CaloryTrackerProps) {
+
   const caloriasConsumed = useMemo(
     () =>
       activities.reduce(

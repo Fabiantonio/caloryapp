@@ -1,12 +1,11 @@
-import { useReducer } from "react";
 import { Form } from "./components/Form"
 import { ActivityList } from "./components/ActivityList";
 import { CaloryTracker } from "./components/CaloryTracker";
-import { activityReducer, initialState } from "./reducers/activity-reducer";
+import { useActivity } from "./hooks/useActivity";
 
 function App() {
 
-  const [state, dispatch] = useReducer(activityReducer, initialState) 
+  const {state, dispatch} = useActivity()
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -23,17 +22,17 @@ function App() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1">
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-              <Form dispatch={dispatch} state={state} />
+              <Form />
             </div>
           </div>
 
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-              <CaloryTracker activities={state.activities} />
+              <CaloryTracker />
             </div>
 
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-              <ActivityList activities={state.activities} dispatch={dispatch} />
+              <ActivityList />
             </div>
           </div>
         </div>
